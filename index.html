@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thesis Flow</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="example.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#canvas"><span aria-hidden="true">≋</span> Thesis Flow</a>
+    <div class="toolbar">
+      <small id="save-status" role="status"></small>
+      <button id="undo" data-action="undo">Undo</button>
+      <button data-action="import">Import JSON</button>
+      <button data-action="export">Export JSON</button>
+      <details class="project-menu">
+        <summary>Project</summary>
+        <div><button data-action="rename">Rename</button><button data-action="blank">New blank project</button><button data-action="example">Load thesis example</button></div>
+      </details>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <p class="label">Workspace</p>
+      <nav>
+        <button data-action="view" data-view="outline">Outline</button>
+        <button data-action="view" data-view="map">Argument map</button>
+        <button data-action="view" data-view="warnings">Warnings <span id="warning-count"></span></button>
+      </nav>
+      <p class="label">Sections</p>
+      <nav id="sections" aria-label="Top-level sections"></nav>
+      <div class="legend">
+        <p class="label">Evidence</p>
+        <p><span class="dot added" aria-hidden="true"></span> Example added<br><span class="dot missing" aria-hidden="true"></span> Example needed</p>
+        <p class="label">Author confidence</p>
+        <div class="row"><span class="tag high">High</span><span class="tag medium">Medium</span><span class="tag low">Low</span></div>
+      </div>
+    </aside>
+    <main id="main">
+      <p id="notice" role="status" hidden></p>
+      <div id="canvas"></div>
+    </main>
+    <aside class="inspector" id="inspector" aria-label="Editor"></aside>
+  </div>
+</body>
+</html>
